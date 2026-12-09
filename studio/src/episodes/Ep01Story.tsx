@@ -1041,7 +1041,7 @@ export const Ep01Story: React.FC = () => {
         end={370.1}
         name="Vest on the hook"
         grade="warm"
-        cam={{ from: { x: 1080, y: -280, z: 1.42 }, to: { x: 1150, y: -300, z: 1.5 } }}
+        cam={{ from: { x: 740, y: -280, z: 1.4 }, to: { x: 790, y: -300, z: 1.42 } }}
         layers={() => [{ d: 1, node: <BackOffice id="bo2" vest /> }]}
       />
 
