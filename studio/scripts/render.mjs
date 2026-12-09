@@ -2,6 +2,7 @@
 //   node scripts/render.mjs chunk  <compId> <index> <count>   → out/chunks/chunk-XX.mp4 (muted)
 //   node scripts/render.mjs stills <compId> <frame,frame,...> → out/stills/fNNNNN.png
 //   node scripts/render.mjs range  <compId> <start-end>       → out/<compId>-<start>-<end>.mp4 (with audio)
+//   node scripts/render.mjs audio  <compId>                   → out/<compId>-mix.wav (full soundtrack)
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import os from "node:os";
@@ -50,6 +51,11 @@ if (mode === "chunk") {
     await renderStill({ composition, serveUrl, output: out, frame: f, chromiumOptions, timeoutInMilliseconds, scale: 0.5 });
     console.log(`  still ${out}`);
   }
+} else if (mode === "audio") {
+  // The whole soundtrack (voiceover + sound effects + ambience), no frames.
+  fs.mkdirSync("out", { recursive: true });
+  await renderMedia({ composition, serveUrl, codec: "wav", outputLocation: `out/${id}-mix.wav`, chromiumOptions, timeoutInMilliseconds, onProgress });
+  console.log(`Wrote out/${id}-mix.wav`);
 } else if (mode === "range") {
   const [s, e] = a.split("-").map(Number);
   fs.mkdirSync("out", { recursive: true });

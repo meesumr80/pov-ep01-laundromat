@@ -80,13 +80,17 @@ jobs:
     if: always() && ((github.event.inputs.mode == 'full' && needs.part.result == 'success') || github.event.inputs.mode == 'join')
     permissions: { actions: read, contents: read }
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     defaults: { run: { working-directory: studio } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
       - run: npm ci
+      - run: npx remotion browser ensure
+      - run: npx remotion bundle --out-dir=build --log=error
+      # The parts are rendered muted; the soundtrack (voiceover + sound effects) is rendered once here.
+      - run: node scripts/render.mjs audio "$COMP"
       - uses: actions/download-artifact@v4
         with:
           pattern: part-*
