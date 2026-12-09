@@ -1,0 +1,7 @@
+node_modules/
+studio/out/
+studio/build/
+studio/dist/
+.env
+.DS_Store
+Thumbs.db

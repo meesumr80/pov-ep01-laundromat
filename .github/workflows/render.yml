@@ -1,0 +1,103 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID"
+        required: true
+        default: "EP01-Laundromat"
+      mode:
+        description: "full = whole video (16 parts, max 8 at a time, joined) · stills = PNG frames for checking · range = one frame range"
+        required: true
+        type: choice
+        options: [full, stills, range, join]
+        default: full
+      frames:
+        description: "stills: frame list (e.g. 300,900,1500) · range: start-end (e.g. 0-899) · join: run id whose parts to join"
+        required: false
+        default: ""
+
+# Only one render at a time on this repo, never stacked.
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+env:
+  COMP: ${{ github.event.inputs.composition }}
+
+jobs:
+  # ---------- quick checks ----------
+  preview:
+    if: github.event.inputs.mode == 'stills' || github.event.inputs.mode == 'range'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults: { run: { working-directory: studio } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: npx remotion bundle --out-dir=build --log=error
+      - run: node scripts/render.mjs "${{ github.event.inputs.mode }}" "$COMP" "${{ github.event.inputs.frames }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.composition }}-${{ github.event.inputs.mode }}
+          path: |
+            studio/out/stills/*.png
+            studio/out/*.mp4
+          retention-days: 7
+
+  # ---------- full video: 16 parts, at most 8 at a time ----------
+  part:
+    if: github.event.inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: true
+      max-parallel: 8
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    defaults: { run: { working-directory: studio } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: npx remotion bundle --out-dir=build --log=error
+      - run: node scripts/render.mjs chunk "$COMP" ${{ matrix.index }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.index }}
+          path: studio/out/chunks/*.mp4
+          retention-days: 1
+          compression-level: 0
+
+  join:
+    needs: part
+    if: always() && ((github.event.inputs.mode == 'full' && needs.part.result == 'success') || github.event.inputs.mode == 'join')
+    permissions: { actions: read, contents: read }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { working-directory: studio } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: studio/package-lock.json }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: studio/out/chunks
+          merge-multiple: true
+          run-id: ${{ github.event.inputs.mode == 'join' && github.event.inputs.frames || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: node scripts/join.mjs "$COMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.composition }}
+          path: studio/out/${{ github.event.inputs.composition }}.mp4
+          retention-days: 14
+          compression-level: 0
