@@ -470,7 +470,7 @@ export const Ep01Story: React.FC = () => {
         name="The best number"
         grade="cold"
         dust={false}
-        cam={{ from: { z: 1.04, y: 30 }, to: { z: 1.1, y: 60 } }}
+        cam={{ from: { z: 1.02, y: 0 }, to: { z: 1.06, y: 10 } }}
         layers={(r) => [
           {
             d: 1,
@@ -790,7 +790,7 @@ export const Ep01Story: React.FC = () => {
         end={254.7}
         name="Stomach drops"
         grade="dim"
-        cam={{ from: { x: 0, y: -200, z: 1.5 }, to: { x: 0, y: -230, z: 1.6 } }}
+        cam={{ from: { x: 0, y: 200, z: 1.5 }, to: { x: 0, y: 230, z: 1.6 } }}
         layers={() => inside("repair", you({ who: "youJacket", x: 960, y: 1180, scale: 1.0, view: "front", expr: "worried", look: -0.3 }), { id: "in8" })}
       />
 
@@ -912,7 +912,7 @@ export const Ep01Story: React.FC = () => {
               id: "in10",
               spin: [1, 4],
               spinAt: r(306),
-              extra: <Whiteboard x={1250} y={330} s={0.9} title="Loads" lines={[{ at: r(308.1), text: "Day 1: 11" }, { at: r(309.5), text: "Day 9: 14" }]} />,
+              extra: <Whiteboard x={1250} y={330} s={1.2} title="Loads" lines={[{ at: r(308.1), text: "Day 1: 11" }, { at: r(309.5), text: "Day 9: 14" }]} />,
             },
           )
         }
@@ -1031,7 +1031,7 @@ export const Ep01Story: React.FC = () => {
               <Doll who="mrsLin" x={1680} y={1090} scale={0.84} view="left" holds="laundry" arm="hold" seed={4} />
               {you({ who: "youPolo", x: 1240, y: 1090, scale: 0.88, view: "front", expr: "happy" })}
             </g>,
-            { id: "in12", spin: [0, 1, 2, 4, 5, 6], dryers: true, extra: <Whiteboard x={1250} y={330} s={0.9} title="Loads / day" lines={[{ at: r(364.8), text: "30" }]} /> },
+            { id: "in12", spin: [0, 1, 2, 4, 5, 6], dryers: true, extra: <Whiteboard x={1250} y={330} s={1.2} title="Loads / day" lines={[{ at: r(364.8), text: "30" }]} /> },
           )
         }
       />
@@ -1041,8 +1041,8 @@ export const Ep01Story: React.FC = () => {
         end={370.1}
         name="Vest on the hook"
         grade="warm"
-        cam={{ from: { x: 520, y: -100, z: 1.3 }, to: { x: 540, y: -110, z: 1.36 } }}
-        layers={() => [{ d: 0.5, node: <BackOffice id="bo2" vest /> }]}
+        cam={{ from: { x: 1080, y: -280, z: 1.42 }, to: { x: 1150, y: -300, z: 1.5 } }}
+        layers={() => [{ d: 1, node: <BackOffice id="bo2" vest /> }]}
       />
 
       <Scene
@@ -1155,7 +1155,7 @@ export const Ep01Story: React.FC = () => {
               spin: [0, 1, 2, 3, 4, 5, 6, 7],
               dryers: true,
               shelves: true,
-              extra: <Whiteboard x={300} y={330} s={0.85} title="Turns" lines={[{ at: r(431.0), text: "4 → 6" }]} />,
+              extra: <Whiteboard x={300} y={330} s={1.15} title="Turns" lines={[{ at: r(431.0), text: "4 → 6" }]} />,
               front: <FoldingTable basket={false} scale folded />,
             },
           )
@@ -1562,7 +1562,7 @@ export const Ep01Story: React.FC = () => {
         fadeToBlack={12}
         dust={false}
         cam={{ from: { x: 200, z: 1.08 }, to: { x: 260, z: 1.12 } }}
-        layers={(r) => inside("night", you({ who: "youJacket", x: 1240, y: 1090, scale: 0.9, view: "back", exitAt: r(633.6) }), { id: "in22", dryers: true, lightsOffAt: r(631.9) })}
+        layers={(r) => inside("night", <g opacity={0.5}>{you({ who: "youJacket", x: 1240, y: 1090, scale: 0.9, view: "back", exitAt: r(633.6) })}</g>, { id: "in22", dryers: true, lightsOffAt: r(631.9) })}
       />
 
       {/* ============ 10. Outro ============ */}

@@ -731,11 +731,14 @@ export const BackOffice: React.FC<{ id: string; frames?: boolean; framesAt?: num
           <rect x={-200} y={-160} width={400} height={320} rx={6} fill="#3a2a20" {...K} />
           <rect x={-176} y={-136} width={352} height={272} fill="#efe6d4" />
           <rect x={-130} y={-120} width={260} height={240} fill="#ffffff" {...K4} />
-          <text x={0} y={-80} textAnchor="middle" fontFamily={fonts.hand} fontSize={22} fill={INK}>
-            Know your turns. Guard your cash.
+          <text x={0} y={-92} textAnchor="middle" fontFamily={fonts.hand} fontSize={22} fill={INK}>
+            Know your turns.
+          </text>
+          <text x={0} y={-66} textAnchor="middle" fontFamily={fonts.hand} fontSize={22} fill={INK}>
+            Guard your cash.
           </text>
           {[0, 1, 2, 3, 4].map((i) => (
-            <line key={i} x1={-100} x2={60 + (i % 2) * 30} y1={-40 + i * 34} y2={-40 + i * 34} stroke={i === 4 ? "#2a5a9a" : "#6a6a72"} strokeWidth={5} strokeLinecap="round" />
+            <line key={i} x1={-100} x2={60 + (i % 2) * 30} y1={-30 + i * 32} y2={-30 + i * 32} stroke={i === 4 ? "#2a5a9a" : "#6a6a72"} strokeWidth={5} strokeLinecap="round" />
           ))}
         </g>
       </g>
@@ -796,8 +799,8 @@ export const DoNotBox: React.FC<{ x?: number; y?: number; s?: number; amount?: s
       </g>
       {/* label */}
       <g transform="rotate(-2)">
-        <rect x={-270} y={10} width={540} height={150} rx={10} fill="#fbf4e2" {...K} />
-        <Writing p={label} w={400} x={0} y={120} textAnchor="middle" fontFamily={fonts.hand} fontSize={112} fill={RED}>
+        <rect x={-270} y={86} width={540} height={140} rx={10} fill="#fbf4e2" {...K} />
+        <Writing p={label} w={400} x={0} y={192} textAnchor="middle" fontFamily={fonts.hand} fontSize={112} fill={RED}>
           DO NOT
         </Writing>
       </g>
@@ -988,7 +991,7 @@ export const BreakEvenSketch: React.FC<{ at: number; divideAt: number; fillAt: n
         <text x={-340} y={0} fontFamily={fonts.hand} fontSize={46} fill={INK}>
           ÷ $4.25 ÷ 30 days =
         </text>
-        <text x={110} y={2} fontFamily={fonts.hand} fontSize={64} fill={RED}>
+        <text x={70} y={2} fontFamily={fonts.hand} fontSize={56} fill={RED}>
           16 loads/day
         </text>
       </g>
@@ -1014,7 +1017,7 @@ export const LaptopSheet: React.FC<{
   colsAt?: number[];
 }> = ({ rows, headAt, colsAt = [headAt, headAt, headAt] }) => {
   const f = useCurrentFrame();
-  const cols = [-560, -40, 260, 540];
+  const cols = [-620, -60, 260, 520];
   return (
     <g>
       <rect x={-300} y={-200} width={2520} height={1500} fill="#2a2a32" />
@@ -1030,7 +1033,7 @@ export const LaptopSheet: React.FC<{
           <text x={cols[0]} y={0} fontFamily={fonts.ui} fontWeight={700} fontSize={40} fill="#5a6270">
             IDEA
           </text>
-          {["STARTUP", "PROFIT / SALE", "RISK"].map((h, i) => (
+          {["STARTUP", "PROFIT", "RISK"].map((h, i) => (
             <text key={h} x={cols[i + 1]} y={0} fontFamily={fonts.ui} fontWeight={700} fontSize={40} fill="#5a6270" opacity={ease(f, colsAt[i], 10)}>
               {h}
             </text>
@@ -1038,26 +1041,26 @@ export const LaptopSheet: React.FC<{
           <line x1={-640} x2={760} y1={26} y2={26} stroke="#c9d1da" strokeWidth={4} />
         </g>
         {rows.map((r, i) => {
-          const y = 120 + i * 130;
+          const y = 140 + i * 150;
           const o = ease(f, r.at, 10);
           const st = r.strike !== undefined ? interpolate(f, [r.strike, r.strike + 10], [0, 1], clamp) : 0;
           const hi = r.highlight !== undefined ? ease(f, r.highlight, 12) : 0;
           return (
             <g key={i} opacity={o}>
-              {hi > 0 ? <rect x={-650} y={y - 70} width={1420 * hi} height={100} rx={10} fill="#fff1a8" /> : null}
-              <text x={cols[0]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={46} fill={INK}>
+              {hi > 0 ? <rect x={-660} y={y - 76} width={1440 * hi} height={110} rx={10} fill="#fff1a8" /> : null}
+              <text x={cols[0]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={54} fill={INK}>
                 {r.name}
               </text>
-              <text x={cols[1]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={46} fill={INK}>
+              <text x={cols[1]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={54} fill={INK}>
                 {r.cost}
               </text>
-              <text x={cols[2]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={46} fill={INK}>
+              <text x={cols[2]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={54} fill={INK}>
                 {r.profit}
               </text>
-              <text x={cols[3]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={46} fill={INK}>
+              <text x={cols[3]} y={y} fontFamily={fonts.ui} fontWeight={500} fontSize={54} fill={INK}>
                 {r.risk}
               </text>
-              {st > 0 ? <line x1={-580} x2={-580 + 1360 * st} y1={y - 16} y2={y - 16} stroke={RED} strokeWidth={7} strokeLinecap="round" /> : null}
+              {st > 0 ? <line x1={-640} x2={-640 + 1420 * st} y1={y - 18} y2={y - 18} stroke={RED} strokeWidth={7} strokeLinecap="round" /> : null}
             </g>
           );
         })}
